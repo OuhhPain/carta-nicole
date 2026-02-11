@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Nicole</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffccd5,#ffe6f0);
+    text-align:center;
+    height:100vh;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    padding:20px;
+}
+
+img{
+    width:250px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    color:#ff4d88;
+}
+
+button{
+    font-size:30px;
+    cursor:pointer;
+    border:none;
+    background:none;
+    position:absolute;
+    transition:0.3s;
+}
+
+/* SI empieza grande */
+#yes{
+    left:35%;
+    top:82%;
+    transform:scale(1.2);
+}
+
+/* NO empieza chiquito */
+#no{
+    left:55%;
+    top:83%;
+    transform:scale(0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PON AQUI TU FOTO REAL -->
+<img src="https://i.imgur.com/2kKadnx.jpeg">
+
+<h2>Nicole</h2>
+
+<p>
+Desde que llegaste a mi vida todo es más bonito,
+más feliz…<br>
+y sinceramente ya no imagino mis días sin ti
+</p>
+
+<h3>¿Quieres ser mi San Valentín?</h3>
+
+<button id="yes">SI</button>
+<button id="no">no</button>
+
+</div>
+
+<script>
+let yes = document.getElementById("yes");
+let no = document.getElementById("no");
+
+let yesSize = 1.2;
+let noSize = 0.6;
+
+/* NO huye y se hace más chiquito */
+no.addEventListener("mouseover", () => {
+
+    let x = Math.random() * window.innerWidth * 0.8;
+    let y = Math.random() * window.innerHeight * 0.8;
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+
+    yesSize += 0.15;
+    noSize -= 0.05;
+
+    yes.style.transform = `scale(${yesSize})`;
+    no.style.transform = `scale(${noSize})`;
+
+    if(noSize <= 0.2){
+        no.style.display = "none";
+    }
+});
+
+/* Cuando presiona SI */
+yes.addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column;">
+        <h1 style="color:#ff4d88; font-size:65px;">
+            Sabía que dirías que sí mi cuchurrumina
+        </h1>
+        <p style="font-size:28px;">
+            Prometo hacerte sonreír siempre,<br>
+            molestarte un poquito<br>
+            y amarte muchísimo
+        </p>
+    </div>
+    `;
+});
+</script>
+
+</body>
+</html>
